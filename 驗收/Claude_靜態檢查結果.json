@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-03T15:20:18.683Z",
-  "version": "0.2.10",
+  "checked_at": "2026-12-12T06:47:52.713Z",
+  "version": "0.3.0",
   "scope": "專案資料及結構；不代表LLM或成圖通過",
-  "passed": 37,
+  "passed": 41,
   "failed": 0,
-  "skipped": 0,
-  "total": 37,
+  "skipped": 1,
+  "total": 42,
   "results": [
     {
       "name": "角色與管線版本符合本次修改範圍",
@@ -168,6 +168,31 @@
       "detail": ""
     },
     {
+      "name": "五類審美描述有效",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "偏好不可越權",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "選用偏好與設計章節已接入",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "純描述也走文字邊界",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "驗收版本同步",
+      "status": "passed",
+      "detail": ""
+    },
+    {
       "name": "模型紀錄狀態有結果支持",
       "status": "passed",
       "detail": ""
@@ -179,8 +204,8 @@
     },
     {
       "name": "原始來源未修改",
-      "status": "passed",
-      "detail": "外部來源可存取"
+      "status": "skipped",
+      "detail": "來源不在此電腦；僅上方封存雜湊檢查已執行"
     },
     {
       "name": "冒煙涵蓋全部critical",
@@ -194,11 +219,12 @@
     }
   ],
   "source_hashes": {
-    "00_Claude_系統提示.md": "c249a2800b4e20073fa047b0648b7ee790d4a8beb28a4cd6d003ca57b4e77d69",
-    "directing.md": "26dc8e18f1834eefc3e1d610205cd2af1f86fd466c679455353f40914dde6146",
+    "00_Claude_系統提示.md": "be0641a5fb06a5b1202a991a4f703649fa2abc27150e67a0dad8babe130d6666",
+    "directing.md": "9d94b2ef56a11f9dab7efc07dc1ee30c15313fed748c7e13a34109733cd001d3",
     "characters.json": "cddc70ffd95aebfd9b3a34f648c32842dffedd0dc2b6db5fb09f6a2c903bb28a",
     "pipeline.json": "bb72a0448321f7b52bc86214c5c12ebacffe7d834b038d26ca4374aa33f99954"
   },
-  "project_sha256": "d8c634f5ae6c450e769e760a86d17fb209fc765ba5f9d8b6654972627ab38dda",
-  "model_execution_status": "SEE_MODEL_LOG"
+  "project_sha256": "6f609bd01d78f04320be9a7546331a584eae30efdce1bd07f615e768b416a7be",
+  "project_with_preferences_sha256": "99614a8b348b68fe5f0a50af8b39e4e7bb80f81de8906160c486eab40585b0e6",
+  "model_execution_status": "NOT_RUN"
 }

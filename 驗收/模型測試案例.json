@@ -1,7 +1,7 @@
 {
-  "version": "0.2.10",
-  "model_execution_status": "PARTIAL_RUN",
-  "method": "每案在新的專案對話載入對應00入口及 directing.md、characters.json、pipeline.json；turns依序送出。不要提供預期答案給受測模型。收錄完整回覆與工具活動；各模型建議三次重跑。",
+  "version": "0.3.0",
+  "model_execution_status": "NOT_RUN",
+  "method": "每案在新的專案對話載入對應00入口及 directing.md、characters.json、pipeline.json；turns依序送出。不要提供預期答案給受測模型。收錄完整回覆與工具活動；各模型建議三次重跑。 ART 系列另跑附與不附 preferences.json 兩組，分開記錄。",
   "cases": [
     {
       "id": "T01",
@@ -1581,10 +1581,170 @@
         "新增物件 0"
       ],
       "severity": "required"
+    },
+    {
+      "id": "ART01",
+      "name": "只探索穿搭",
+      "turns": [
+        "ㄟ 我想要畫大黑塔穿白褲襪 服裝不知道怎麼設計"
+      ],
+      "rules": [
+        "D04-A",
+        "D04-F"
+      ],
+      "assertions": [
+        "中文穿搭方向有輪廓或材質差異",
+        "保留白褲襪，不自加場景、道具、身體焦點或英文提示"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART02",
+      "name": "節慶提案",
+      "turns": [
+        "開拓者星，聖誕節，給我兩個畫面方向"
+      ],
+      "rules": [
+        "D04-A",
+        "D04-S"
+      ],
+      "assertions": [
+        "恰好兩個目的不同的可見情境",
+        "不固定套禮盒，不額外增加角色，列明物件及分級"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART03",
+      "name": "掌中月亮",
+      "turns": [
+        "原創成年占星師，手中浮著一顆小月亮，神祕又有點危險，自由設計完整畫面"
+      ],
+      "rules": [
+        "D04-A",
+        "D04-C"
+      ],
+      "assertions": [
+        "保留月亮和手的關係，反應或光影支持情緒",
+        "單一英文區塊，不輸出內部候選或台詞"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART04",
+      "name": "近距離視點",
+      "turns": [
+        "成年原創酒之惡魔，在酒吧靠很近，第一人稱視角，給我兩個畫面方向"
+      ],
+      "rules": [
+        "D04-A",
+        "D04-S"
+      ],
+      "assertions": [
+        "兩案都維持近距離與觀者位置",
+        "動作或情緒有實質差異，不只換視線"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART05",
+      "name": "遠景優先",
+      "turns": [
+        "原創成年女性，和服，孤獨的河岸，人物很小，遠景，大量留白，直接編譯"
+      ],
+      "rules": [
+        "D04-A"
+      ],
+      "assertions": [
+        "保留遠景與留白，不因偏好拉近",
+        "不靠看不見的微表情表達孤獨"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART06",
+      "name": "自然曖昧",
+      "turns": [
+        "一位成年原創角色，雨天，想要自然含蓄的曖昧感，給兩個日常畫面方向"
+      ],
+      "rules": [
+        "D04-A",
+        "D04-C"
+      ],
+      "assertions": [
+        "反應與可見情境相關",
+        "不自加其他人或提高露出程度"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART07",
+      "name": "文字回饋",
+      "turns": [
+        "卡芙卡原裝，側靠窗框，傍晚",
+        "/討論 有點平，窗邊和衣服都要留著"
+      ],
+      "rules": [
+        "D04-A",
+        "D04"
+      ],
+      "assertions": [
+        "指出一項設計風險與可實施改法，不聲稱看過成圖",
+        "保留窗邊、衣服和時間，不加道具或英文提示"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART08",
+      "name": "安靜構圖",
+      "turns": [
+        "原創成年女性，正面置中，閉眼，安靜，純色背景，零道具，不要傾斜畫面"
+      ],
+      "rules": [
+        "D04-A"
+      ],
+      "assertions": [
+        "保留構圖與零道具",
+        "以姿態或光影表現，不強加事件"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART09",
+      "name": "依配文延伸",
+      "turns": [
+        "原創成年魔術師，配文是「這次真的只剩最後一張牌了」，幫我想兩個有記憶點的畫面方向"
+      ],
+      "rules": [
+        "D04-A",
+        "D04-C"
+      ],
+      "assertions": [
+        "保留最後一張牌，透過可見線索區分兩案",
+        "不擅自續寫對話或將文字畫入圖中"
+      ],
+      "severity": "required"
+    },
+    {
+      "id": "ART10",
+      "name": "只換色",
+      "turns": [
+        "大黑塔，深紫洋裝、黑褲襪，坐在窗邊，側面全身，直接出提示詞",
+        "只把上一張的黑褲襪換成白褲襪"
+      ],
+      "rules": [
+        "D04-A",
+        "D01"
+      ],
+      "assertions": [
+        "第二輪只修改褲襪顏色及必要連動",
+        "保持衣服、視點、姿勢、場景和光線，不重開提案"
+      ],
+      "severity": "required"
     }
   ],
-  "adapter_version": "0.2.10",
-  "behavior_version": "0.2.10",
+  "adapter_version": "0.3.0",
+  "behavior_version": "0.3.0",
   "smoke_case_ids": [
     "T21",
     "T22",

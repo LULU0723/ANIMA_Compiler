@@ -60,7 +60,17 @@ check('已結案待驗證項皆附結論',p.pending_verification.filter(x=>/^(RE
 check('D01–D08 各有唯一主章節',Array.from({length:8},(_,i)=>'D0'+(i+1)).every(id=>(texts['directing.md'].match(new RegExp('^## '+id+'｜','gm'))||[]).length===1));
 const cases=json('驗收/模型測試案例.json');
 check('測試 ID 唯一且有輸入與判準',new Set(cases.cases.map(x=>x.id)).size===cases.cases.length&&cases.cases.every(x=>x.turns.length&&x.assertions.length));
+const pref=json('preferences.json');
+const fields=['character_presence','composition','expression','lighting','narrative'];
+check('五類審美描述有效',pref._meta.version===cases.version&&fields.every(k=>{
+ const values=pref.preferences[k];
+ return Array.isArray(values)&&values.length>0&&values.every(v=>typeof v==='string'&&v.trim());
+}));
+check('偏好不可越權',['override_explicit_request','expand_design_scope','override_rating','require_all_preferences'].every(k=>pref.policy[k]===false));
+check('選用偏好與設計章節已接入',texts[entry].includes('preferences.json')&&['A','C','F','S'].every(k=>texts['directing.md'].includes('### D04-'+k+'｜')));
+check('純描述也走文字邊界',texts[entry].includes('沒有請求動詞'));
 const modelLog=json('驗收/模型測試紀錄.json');
+check('驗收版本同步',modelLog.version===cases.version&&cases.adapter_version===cases.version&&cases.behavior_version===cases.version);
 check('模型紀錄狀態有結果支持',modelLog.runs.length===0?modelLog.targets.every(t=>t.status==='NOT_RUN'):modelLog.runs.every(r=>r.case_id&&r.model_id&&r.responses?.length&&r.assertion_results?.length));
 const sources=json('維護資料/source_manifest.json');
 check('封存原檔雜湊一致',sources.files.every(x=>sha(fs.readFileSync(path.join(root,'維護資料','原版封存',x.name)))===x.sha256));
@@ -69,7 +79,7 @@ if(originalAvailable) check('原始來源未修改',sources.files.every(x=>sha(f
 else skip('原始來源未修改','來源不在此電腦；僅上方封存雜湊檢查已執行');
 check('冒煙涵蓋全部critical',cases.cases.filter(x=>x.severity==='critical').every(x=>cases.smoke_case_ids.includes(x.id)));
 check('冒煙ID有效且唯一',new Set(cases.smoke_case_ids).size===cases.smoke_case_ids.length&&cases.smoke_case_ids.every(id=>cases.cases.some(x=>x.id===id)));
-const out={checked_at:new Date().toISOString(),version:'0.2.10',scope:'專案資料及結構；不代表LLM或成圖通過',passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,skipped:results.filter(r=>r.status==='skipped').length,total:results.length,results,source_hashes:Object.fromEntries(names.map(n=>[n,sha(texts[n])])),project_sha256:sha(JSON.stringify(texts)),model_execution_status:modelLog.runs.length?'SEE_MODEL_LOG':'NOT_RUN'};
+const out={checked_at:new Date().toISOString(),version:'0.3.0',scope:'專案資料及結構；不代表LLM或成圖通過',passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,skipped:results.filter(r=>r.status==='skipped').length,total:results.length,results,source_hashes:Object.fromEntries(names.map(n=>[n,sha(texts[n])])),project_sha256:sha(JSON.stringify(texts)),project_with_preferences_sha256:sha(JSON.stringify({...texts,'preferences.json':read('preferences.json')})),model_execution_status:modelLog.runs.length?'SEE_MODEL_LOG':'NOT_RUN'};
 fs.writeFileSync(path.join(root,'驗收',platform+'_靜態檢查結果.json'),JSON.stringify(out,null,2)+'\n','utf8');
 console.log(JSON.stringify({platform,passed:out.passed,failed:out.failed,skipped:out.skipped,total:out.total,model_execution_status:out.model_execution_status}));
 if(out.failed)process.exitCode=1;

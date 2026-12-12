@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-03T15:20:18.702Z",
-  "version": "0.2.10",
+  "checked_at": "2026-12-12T06:47:52.725Z",
+  "version": "0.3.0",
   "passed": 9,
   "failed": 0,
   "skipped": 1,
@@ -42,7 +42,7 @@
       "detail": ""
     },
     {
-      "name": "正式來源與v0.2.10清單一致",
+      "name": "正式來源與v0.3.0清單一致",
       "status": "passed",
       "detail": ""
     },
@@ -57,5 +57,5 @@
       "detail": "未設定或無法存取外部來源；未執行，不計為通過"
     }
   ],
-  "model_execution_status": "PARTIAL_RUN"
+  "model_execution_status": "NOT_RUN"
 }
