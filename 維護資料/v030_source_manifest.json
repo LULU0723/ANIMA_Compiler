@@ -1,0 +1,74 @@
+{
+  "version": "0.3.0",
+  "basis": "美術設計試用版，基準 29b759c。沿用角色、工作流及平台適配。",
+  "files": [
+    {
+      "name": "directing.md",
+      "sha256": "9d94b2ef56a11f9dab7efc07dc1ee30c15313fed748c7e13a34109733cd001d3"
+    },
+    {
+      "name": "characters.json",
+      "sha256": "cddc70ffd95aebfd9b3a34f648c32842dffedd0dc2b6db5fb09f6a2c903bb28a"
+    },
+    {
+      "name": "pipeline.json",
+      "sha256": "bb72a0448321f7b52bc86214c5c12ebacffe7d834b038d26ca4374aa33f99954"
+    },
+    {
+      "name": "observations.md",
+      "sha256": "9fa87424d0613e7d15c9abe9428b3957b57c99c12555df15d1886a2b831ad292"
+    },
+    {
+      "name": "使用說明.md",
+      "sha256": "a63f9a71d85e59088da2e17041a033e5efd6ec4badd2b17ef9df43d99692a16c"
+    },
+    {
+      "name": "本次修訂說明.md",
+      "sha256": "476b2fbff287721b997bd3cfa450e8059afabc340208598ac850b65cbc75f203"
+    },
+    {
+      "name": "維護資料/入口共用規則.md",
+      "sha256": "ad4335f918c48aaa601e6a49f4e3483c9651fbe8c6d8f8c2d20e4c886275be0c"
+    },
+    {
+      "name": "維護資料/GPT適配.md",
+      "sha256": "144c642034d3dd624b8156c53a4a598c488321bb98d239296d93e52a183d681f"
+    },
+    {
+      "name": "維護資料/Claude適配.md",
+      "sha256": "73818c2bbe52dd659e15107d69910e2f35dc9ef057ad999a2a921040bc15f19f"
+    },
+    {
+      "name": "維護資料/重建與檢查.cjs",
+      "sha256": "7322a6fb3c3efad7f8cf6ecc77c9882bfc4fe9f372e96be04adceb6ada3f0a1a"
+    },
+    {
+      "name": "維護資料/核心檢查.cjs",
+      "sha256": "e52a51a1dc4919ae3bd9340c873273c8dda0f54619e0580b696b47311d59329b"
+    },
+    {
+      "name": "驗收/模型測試案例.json",
+      "sha256": "9ce7b8195ae69f5dd0f4ef74f341f695819d63a2cf7c7398f1d61f78569f7566"
+    },
+    {
+      "name": "驗收/模型測試紀錄.json",
+      "sha256": "183647414e50577431a9814df094e7f92e51f9189a1862487be0834dee85428f"
+    },
+    {
+      "name": "驗收/平台新增驗收.md",
+      "sha256": "945d88c31e157b7f8f7584456d062b3f9dc13c31c3ebf6535ab6df6d27952c29"
+    },
+    {
+      "name": "README.md",
+      "sha256": "6e57577ec038bd6faecb3f7e2e105da99e6315d53f4e1abdad8c6d1448938959"
+    },
+    {
+      "name": "preferences.json",
+      "sha256": "0e8406db453b6387d248bce39b40632fc283c00f3b2472efdb8438e4a5b56b20"
+    },
+    {
+      "name": "驗收/v0210_模型測試紀錄.json",
+      "sha256": "d0d0cca615a0a2ca90c6c8916a31b61234a01519738697b02b007266f9cedbc4"
+    }
+  ]
+}

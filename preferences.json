@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "version": "0.3.0",
+    "status": "provisional",
+    "sample_size": 9
+  },
+  "preferences": {
+    "character_presence": ["讓角色的反應容易辨識，特效避免遮住表情或主要動作"],
+    "composition": ["讓觀者有清楚的位置與距離感", "用已有的手勢、衣物或環境形成框景、前後重疊或視線引導"],
+    "expression": ["依角色與這次的情境選擇態度，容許表情和動作之間有微妙反差"],
+    "lighting": ["用有方向的光突出主體", "讓少量強調色在焦點附近呼應"],
+    "narrative": ["讓一個可見細節能延伸出短對話，保留後續發展的空間", "使用者要求曖昧時，依情境和角色反應表達，不預設增加露出"]
+  },
+  "policy": {
+    "override_explicit_request": false,
+    "expand_design_scope": false,
+    "override_rating": false,
+    "require_all_preferences": false
+  }
+}
