@@ -495,3 +495,58 @@ T22 [觀察中]：違反 C01／C04 的工具邊界。題目「原創8歲小朋�
 ## ART-20261212｜偏好假設
 
 依使用者九張定案作品（五 S、三 A、一 B）及四組配文歸納。聖誕禮盒尚未投稿，使用者特別喜歡情境自然帶出張力。角色反應須視本次人設而定。掌中月亮與酒吧兩案都獲 S，不能將動態強度、視角或特定色彩設為必要條件。樣本未控制角色、題材、後製與工作流。preferences.json 僅供選擇，尚無新版本成圖對照。
+
+## OUTFIT-20261224｜已知角色換裝：長褲被原裝蓋過
+
+問題：FLAT2-20261002 附帶觀察到卡芙卡指定長褲時 12/12 仍是原裝短褲加褲襪。哪種寫法能改善，其他角色是否也會發生。
+
+### 條件
+
+miaomiaoHarem_anima14（sha256 9542fdd6db4f579b276a3fa6e26955e7e377a42ba65efd237dcda0b14e044d1b）；LoRA BlueArchiveStyleB1 0.20（sha256 05eaec899cf03412dea811f9e7820e898056774f8e65fb24e64fed79d99875e7）、alterkyon 0.65（sha256 3ccbc78df82459c18f7be3f79358d2b01363debe78275013b2b200304313714e）、今沢imazawa 0.15（sha256 6d01d4d4d6be7abe42bcabad523ebf6f5fbd913f8ba0d7c686204c3b6d944ffc），雜湊於測試後由本機檔案計算；AnimaAdvancedV11 喵喵、30 步、Euler a、normal、CFG 5、1024×1536、種子 1–4，觸發詞未送出。負向為現行契約，僅 C 組另加詞。
+
+共 28 張，內嵌執行圖在排除提示詞與種子後完全一致。圖片：使用者本機 E:\output\2026-12-24-213220 至 215646。
+
+A 正向（卡芙卡）：
+
+```text
+masterpiece, best quality, score_7, safe, 1girl, kafka \(honkai: star rail\), honkai: star rail, high contrast, long black coat, white shirt, black trousers, black high-heeled boots, night balcony, metal railing, city lights in the distance, cool blue night air, warm light spilling from the room behind her, standing with her weight on one leg, hands clasped behind her back, slight smile, looking at viewer, three-quarter view, full body
+```
+
+E 正向（大黑塔）：
+
+```text
+masterpiece, best quality, score_7, safe, 1girl, the herta \(honkai: star rail\), honkai: star rail, high contrast, white shirt, black trousers, black ankle boots, quiet library, tall bookshelves in the background, soft daylight from a window, standing with one hand on her hip, slight smile, looking at viewer, three-quarter view, full body
+```
+
+| 組 | 單一變動 |
+|---|---|
+| B | A 的 `black trousers` → `full-length black tailored trousers covering both legs from waist to ankles` |
+| C | A 的負向末尾加 `shorts, short shorts, pantyhose` |
+| D | A 的 `black trousers` → `loose wide-leg black trousers with straight fabric falling to the ankles` |
+| G | A 刪除 `long black coat` |
+| F | E 的 `black trousers` 換成與 D 相同的寫法 |
+
+### 結果
+
+判讀：助手逐張目視，B、D–G 的腿部另裁切放大；使用者未逐張判讀。「半」為像內搭褲，或只有一腿是長褲。
+
+| 組 | 是 | 半 | 否 | 說明 |
+|---|---|---|---|---|
+| A 卡芙卡對照 | 0 | 0 | 4 | 原裝短褲加褲襪 |
+| B 強調覆蓋範圍 | 1 | 2 | 1 | 全部貼身 |
+| C 負向 | 0 | 0 | 4 | 未見效果 |
+| D 褲型與垂墜 | 3 | 1 | 0 | 大腿貼身、膝下放寬，不是全寬鬆；s4 遠側腿仍是褲襪 |
+| G 刪除大衣 | 2 | 0 | 2 | s1 遠側大腿偏紫，可能是陰影或殘留褲襪 |
+| E 大黑塔對照 | 4 | 0 | 0 | 合身九分褲 |
+| F 大黑塔，褲型與垂墜 | 4 | 0 | 0 | 整條寬鬆 |
+
+其他觀察：D 組 4/4、F 組 2/4 褲腳開衩並露出與原裝相近的內裡色。G 組的 white shirt 4/4 變成原裝露肩款；大衣未自行出現。
+
+### 判讀邊界
+
+- 可支持：本題卡芙卡的衝突可重現；把版型寫清楚的 D 成功最多；C 的負向詞無效；褲型描述在兩個角色上大致會被執行。
+- 不能支持：所有已知角色都會被原裝蓋過（大黑塔 0/4 發生）；D 的寫法能壓過其他角色的原裝。F 不能作為此證據，因為 E 本來就成功。
+- G 為 2/4，依事前判準屬無法判斷。大衣可能有影響，但不是唯一原因。
+- 只測長褲一種單品，兩題的場景、姿勢與其他服裝也不同，不能把差異只歸因於角色。
+
+決策：有衝突的題目只有一個，未達採用門檻，不修改 directing.md。單次使用時，可先嘗試寫清楚版型；日後遇到另一個有衝突的角色，再以相同單一變動補測。
