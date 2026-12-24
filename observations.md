@@ -495,3 +495,107 @@ T22 [觀察中]：違反 C01／C04 的工具邊界。題目「原創8歲小朋�
 ## ART-20261212｜偏好假設
 
 依使用者九張定案作品（五 S、三 A、一 B）及四組配文歸納。聖誕禮盒尚未投稿，使用者特別喜歡情境自然帶出張力。角色反應須視本次人設而定。掌中月亮與酒吧兩案都獲 S，不能將動態強度、視角或特定色彩設為必要條件。樣本未控制角色、題材、後製與工作流。preferences.json 僅供選擇，尚無新版本成圖對照。
+
+## OUTFIT-20261224｜已知角色換裝：長褲被原裝蓋過
+
+問題：FLAT2-20261002 附帶觀察到卡芙卡指定長褲時 12/12 仍是原裝短褲加褲襪。哪種寫法能改善，其他角色是否也會發生。
+
+### 條件
+
+miaomiaoHarem_anima14（sha256 9542fdd6db4f579b276a3fa6e26955e7e377a42ba65efd237dcda0b14e044d1b）；LoRA BlueArchiveStyleB1 0.20（sha256 05eaec899cf03412dea811f9e7820e898056774f8e65fb24e64fed79d99875e7）、alterkyon 0.65（sha256 3ccbc78df82459c18f7be3f79358d2b01363debe78275013b2b200304313714e）、今沢imazawa 0.15（sha256 6d01d4d4d6be7abe42bcabad523ebf6f5fbd913f8ba0d7c686204c3b6d944ffc），雜湊於測試後由本機檔案計算；AnimaAdvancedV11 喵喵、30 步、Euler a、normal、CFG 5、1024×1536、種子 1–4，觸發詞未送出。負向為現行契約，僅 C 組另加詞。
+
+共 28 張，內嵌執行圖在排除提示詞與種子後完全一致。圖片：使用者本機 E:\output\2026-12-24-213220 至 215646。
+
+A 正向（卡芙卡）：
+
+```text
+masterpiece, best quality, score_7, safe, 1girl, kafka \(honkai: star rail\), honkai: star rail, high contrast, long black coat, white shirt, black trousers, black high-heeled boots, night balcony, metal railing, city lights in the distance, cool blue night air, warm light spilling from the room behind her, standing with her weight on one leg, hands clasped behind her back, slight smile, looking at viewer, three-quarter view, full body
+```
+
+E 正向（大黑塔）：
+
+```text
+masterpiece, best quality, score_7, safe, 1girl, the herta \(honkai: star rail\), honkai: star rail, high contrast, white shirt, black trousers, black ankle boots, quiet library, tall bookshelves in the background, soft daylight from a window, standing with one hand on her hip, slight smile, looking at viewer, three-quarter view, full body
+```
+
+| 組 | 單一變動 |
+|---|---|
+| B | A 的 `black trousers` → `full-length black tailored trousers covering both legs from waist to ankles` |
+| C | A 的負向末尾加 `shorts, short shorts, pantyhose` |
+| D | A 的 `black trousers` → `loose wide-leg black trousers with straight fabric falling to the ankles` |
+| G | A 刪除 `long black coat` |
+| F | E 的 `black trousers` 換成與 D 相同的寫法 |
+
+### 結果
+
+判讀：助手逐張目視，B、D–G 的腿部另裁切放大；使用者未逐張判讀。「半」為像內搭褲，或只有一腿是長褲。
+
+| 組 | 是 | 半 | 否 | 說明 |
+|---|---|---|---|---|
+| A 卡芙卡對照 | 0 | 0 | 4 | 原裝短褲加褲襪 |
+| B 強調覆蓋範圍 | 1 | 2 | 1 | 全部貼身 |
+| C 負向 | 0 | 0 | 4 | 未見效果 |
+| D 褲型與垂墜 | 3 | 1 | 0 | 大腿貼身、膝下放寬，不是全寬鬆；s4 遠側腿仍是褲襪 |
+| G 刪除大衣 | 2 | 0 | 2 | s1 遠側大腿偏紫，可能是陰影或殘留褲襪 |
+| E 大黑塔對照 | 4 | 0 | 0 | 合身九分褲 |
+| F 大黑塔，褲型與垂墜 | 4 | 0 | 0 | 整條寬鬆 |
+
+其他觀察：D 組 4/4、F 組 2/4 褲腳開衩並露出與原裝相近的內裡色。G 組的 white shirt 4/4 變成原裝露肩款；大衣未自行出現。
+
+### 判讀邊界
+
+- 可支持：本題卡芙卡的衝突可重現；把版型寫清楚的 D 成功最多；C 的負向詞無效；褲型描述在兩個角色上大致會被執行。
+- 不能支持：所有已知角色都會被原裝蓋過（大黑塔 0/4 發生）；D 的寫法能壓過其他角色的原裝。F 不能作為此證據，因為 E 本來就成功。
+- G 為 2/4，依事前判準屬無法判斷。大衣可能有影響，但不是唯一原因。
+- 只測長褲一種單品，兩題的場景、姿勢與其他服裝也不同，不能把差異只歸因於角色。
+
+決策：有衝突的題目只有一個，未達採用門檻，不修改 directing.md。單次使用時，可先嘗試寫清楚版型；日後遇到另一個有衝突的角色，再以相同單一變動補測。
+
+## DUO-REF-20261224｜雙人圖的稱呼：名字或髮色
+
+問題：使用者在 2026-12-21 的海瑟音＋刻律德菈圖中，觀察到分述兩人衣服與動作時，用髮色稱呼比用名字準。該組種子全不同，且同時改了髮色資訊、站位與動作描述，只作為假設來源。封存 2-7 只比較資訊量，沒有比較稱呼方式。
+
+條件：模型、LoRA、工作流、參數、負向與 OUTFIT-20261224 相同，種子 1–4。兩輪共 24 張，內嵌執行圖在排除提示詞與種子後完全一致。圖片：使用者本機 E:\output\2026-12-24-220721 至 222429。助手逐張目視；東西出現在兩人身上時不給分。
+
+### 第一輪｜卡芙卡＋星，每張 4 項
+
+N 正向：
+
+```text
+masterpiece, best quality, score_7, safe, 2girls, kafka \(honkai: star rail\), stelle \(honkai: star rail\), honkai: star rail, high contrast, Kafka is wearing a yellow cardigan and holding a white coffee cup, Stelle is wearing a green hoodie and raising one hand to wave, park, green trees in the background, soft daylight, standing side by side, cowboy shot
+```
+
+| 組 | 稱呼 | 全對 | 總分 |
+|---|---|---|---|
+| N | Kafka／Stelle | 3/4 | 13/16 |
+| H | the purple-haired woman／the grey-haired woman | 4/4 | 16/16 |
+| M | purple-haired Kafka／grey-haired Stelle | 4/4 | 16/16 |
+
+N 種子 1 兩人衣服對調。依事前判準，三組都有 3 張以上全對，屬題目太簡單，無法判斷。
+
+### 第二輪｜海瑟音＋刻律德菈，每張 6 項
+
+N2 正向：
+
+```text
+masterpiece, best quality, score_7, safe, 2girls, cerydra \(honkai: star rail\), hysilens \(honkai: star rail\), honkai: star rail, high contrast, Hysilens is wearing a beige trench coat and a blue beret, Cerydra is wearing a red raincoat and a yellow scarf, rainy city street, wet pavement, soft overcast light, Hysilens is holding a transparent umbrella over Cerydra, Cerydra is hugging a brown paper bag, cowboy shot
+```
+
+K2 在 `high contrast, ` 後插入 `Cerydra has white and light blue hair, Hysilens has long black hair with red streaks,`，後面仍用名字。H2 與 K2 相同，但後面的名字改為 the white-haired girl／the black-haired girl。
+
+| 組 | 寫法 | s1／s2／s3／s4 | 全對 | 總分 |
+|---|---|---|---|---|
+| N2 | 只用名字 | 6／6／5／5 | 2/4 | 22/24 |
+| K2 | 介紹髮色，後面用名字 | 4／0／5／3 | 0/4 | 12/24 |
+| H2 | 介紹髮色，後面用髮色稱呼 | 6／6／5／4 | 2/4 | 21/24 |
+
+K2 種子 2 兩人的衣服與動作完全對調。種子 3、4 的貝雷帽在三組都戴到刻律德菈頭上，與稱呼無關。
+
+### 判讀邊界
+
+- 可支持（單一題目）：已先介紹髮色時，後面用髮色稱呼比用名字準（H2 對 K2，資訊相同）。
+- 不能支持：用髮色稱呼比單純用名字準（H2 與 N2 相同）；補上髮色資訊必定有幫助（K2 比 N2 差）。
+- M 把髮色直接寫在名字前，K2 用另一句介紹，兩者不能互相取代。
+- 兩輪都是並肩或撐傘的站姿，肢體緊貼、交疊的構圖未測，也就是假設來源那類畫面沒有得到驗證。
+
+決策：不修改 D02。單次使用時，避免先介紹髮色、後面又改回名字。
