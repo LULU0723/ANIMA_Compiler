@@ -4,11 +4,11 @@
   "files": [
     {
       "name": "directing.md",
-      "sha256": "2f18da630c547a2c56027d6cd982db1c5c7d43aa7977671e05318c5d757acd06"
+      "sha256": "de1b8b432437cb4a540ec5d84297810ac0b4392854b45349c3b127575d554972"
     },
     {
       "name": "characters.json",
-      "sha256": "cddc70ffd95aebfd9b3a34f648c32842dffedd0dc2b6db5fb09f6a2c903bb28a"
+      "sha256": "d691b1cfdcb6ca426311fb30808cb5f576808041211a8d8f1222b13cf7f81c93"
     },
     {
       "name": "pipeline.json",
@@ -20,11 +20,11 @@
     },
     {
       "name": "使用說明.md",
-      "sha256": "a63f9a71d85e59088da2e17041a033e5efd6ec4badd2b17ef9df43d99692a16c"
+      "sha256": "76d4481d1ec0900dff585ed239a430950a1fed210425373a947619f05d84304a"
     },
     {
       "name": "本次修訂說明.md",
-      "sha256": "06c5672f3d8979af9e2d873c52703a5a8c33168be96f21f646545d3c014ca8b1"
+      "sha256": "f862d5367b39cd0b685babf9ab712a9200ab4f5a951d6a9ddca3adb4fe6c4c1d"
     },
     {
       "name": "維護資料/入口共用規則.md",
@@ -40,11 +40,11 @@
     },
     {
       "name": "維護資料/重建與檢查.cjs",
-      "sha256": "7322a6fb3c3efad7f8cf6ecc77c9882bfc4fe9f372e96be04adceb6ada3f0a1a"
+      "sha256": "fd1025e56b0c762ea8efe9af25441a5662d91c8076f2b9bdb5d905cb032bb9f3"
     },
     {
       "name": "維護資料/核心檢查.cjs",
-      "sha256": "e52a51a1dc4919ae3bd9340c873273c8dda0f54619e0580b696b47311d59329b"
+      "sha256": "93ffbb86e92d02f0c3977e8f102c3a7d58c7dd890292c2b40ee10f93e873572b"
     },
     {
       "name": "驗收/模型測試案例.json",
@@ -70,5 +70,38 @@
       "name": "驗收/v0210_模型測試紀錄.json",
       "sha256": "d0d0cca615a0a2ca90c6c8916a31b61234a01519738697b02b007266f9cedbc4"
     }
+  ],
+  "required_files": [
+    ".gitattributes",
+    ".github/workflows/check.yml",
+    "00_Claude_系統提示.md",
+    "00_GPT_系統提示.md",
+    "維護資料/local_source_checks.json",
+    "維護資料/pipeline_history.json",
+    "維護資料/source_manifest.json",
+    "維護資料/v0210_source_manifest.json",
+    "維護資料/v021_source_manifest.json",
+    "維護資料/v022_source_manifest.json",
+    "維護資料/v023_source_manifest.json",
+    "維護資料/v024_source_manifest.json",
+    "維護資料/v025_source_manifest.json",
+    "維護資料/v026_source_manifest.json",
+    "維護資料/v027_source_manifest.json",
+    "維護資料/v028_source_manifest.json",
+    "維護資料/v029_source_manifest.json",
+    "維護資料/停用_v022完整載入版/01_Claude_完整載入版.md",
+    "維護資料/停用_v022完整載入版/01_GPT_完整載入版.md",
+    "維護資料/停用_v022完整載入版/停用說明.md",
+    "維護資料/原版封存/00_系統提示.md",
+    "維護資料/原版封存/characters.json",
+    "維護資料/原版封存/directing.md",
+    "維護資料/原版封存/observations.md",
+    "維護資料/原版封存/pipeline.json",
+    "維護資料/草案/v0.2.7_畫面構成修訂草案.md",
+    "驗收/Claude_靜態檢查結果.json",
+    "驗收/GPT_靜態檢查結果.json",
+    "驗收/v020_歷史靜態結果.json",
+    "驗收/平台入口檢查結果.json",
+    "驗收/模型驗收案例.md"
   ]
 }

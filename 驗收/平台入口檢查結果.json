@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-13T04:05:40.028Z",
+  "checked_at": "2026-12-24T13:24:37.280Z",
   "version": "0.3.0",
-  "passed": 9,
+  "passed": 10,
   "failed": 0,
   "skipped": 1,
-  "total": 10,
+  "total": 11,
   "results": [
     {
       "name": "GPT 入口與來源一致",
@@ -43,6 +43,11 @@
     },
     {
       "name": "正式來源與v0.3.0清單一致",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "清單所列其他檔案皆存在",
       "status": "passed",
       "detail": ""
     },

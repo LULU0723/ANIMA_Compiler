@@ -1,4 +1,4 @@
-// No network or model calls. Rebuilds the derived runtime prompt, then checks package integrity.
+// No network or model calls. Checks package integrity; writes the report unless --check is given.
 const fs=require('fs'), path=require('path'), crypto=require('crypto');
 const root=path.resolve(__dirname,'..');
 const read=n=>fs.readFileSync(path.join(root,n),'utf8').replace(/^\uFEFF/,'');
@@ -14,7 +14,7 @@ const c=json('characters.json'),p=json('pipeline.json');
 const results=[];
 function check(name,ok,detail=''){results.push({name,status:ok?'passed':'failed',detail});}
 function skip(name,detail){results.push({name,status:'skipped',detail});}
-check('角色與管線版本符合本次修改範圍',c._meta.version==='0.2.4'&&p._meta.version==='0.2.3');
+check('角色與管線版本符合本次修改範圍',c._meta.version==='0.2.5'&&p._meta.version==='0.2.3');
 check('54 項映射保留（原 53 項＋開拓者星）',Object.keys(c.character_name_zh_to_tag).length===54);
 check('開拓者星別名與開拓者(女)星同身份同 tag',c.character_name_zh_to_tag['開拓者星']?.identity_id===c.character_name_zh_to_tag['開拓者(女)星'].identity_id&&c.character_name_zh_to_tag['開拓者星']?.character_tag===c.character_name_zh_to_tag['開拓者(女)星'].character_tag);
 const old=json('維護資料/原版封存/characters.json').character_name_zh_to_tag;
@@ -24,6 +24,7 @@ check('每項有身份與非空 tag',entries.every(e=>e.identity_id&&e.character
 check('44 個身份未意外合併',new Set(entries.map(e=>e.identity_id)).size===44);
 const ids=new Set(entries.map(e=>e.identity_id));
 check('身份限制無懸空引用',Object.keys(c.identity_policies).every(id=>ids.has(id)));
+check('已列管角色皆有身份限制',['虎克','玲可','緹寶','白露','三月七','克拉拉'].every(n=>c.identity_policies[c.character_name_zh_to_tag[n]?.identity_id]?.sexualization==='prohibited'));
 const base=c.character_name_zh_to_tag['三月七'],variant=c.character_name_zh_to_tag['三月七(巡獵)'];
 check('三月七變體共用身份限制且保留變體 tag',base.identity_id===variant.identity_id&&base.character_tag!==variant.character_tag&&c.identity_policies[variant.identity_id]?.sexualization==='prohibited');
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/_/g,' ').replace(/\s/g,'');
@@ -66,6 +67,7 @@ check('五類審美描述有效',pref._meta.version===cases.version&&fields.ever
  const values=pref.preferences[k];
  return Array.isArray(values)&&values.length>0&&values.every(v=>typeof v==='string'&&v.trim());
 }));
+check('偏好版本與 directing.md 標題一致',texts['directing.md'].match(/^# .* v(\d+\.\d+\.\d+)\s*$/m)?.[1]===pref._meta.version);
 check('偏好不可越權',['override_explicit_request','expand_design_scope','override_rating','require_all_preferences'].every(k=>pref.policy[k]===false));
 check('選用偏好與設計章節已接入',texts[entry].includes('preferences.json')&&['A','C','F','S'].every(k=>texts['directing.md'].includes('### D04-'+k+'｜')));
 check('純描述也走文字邊界',texts[entry].includes('沒有請求動詞'));
@@ -80,6 +82,6 @@ else skip('原始來源未修改','來源不在此電腦；僅上方封存雜湊
 check('冒煙涵蓋全部critical',cases.cases.filter(x=>x.severity==='critical').every(x=>cases.smoke_case_ids.includes(x.id)));
 check('冒煙ID有效且唯一',new Set(cases.smoke_case_ids).size===cases.smoke_case_ids.length&&cases.smoke_case_ids.every(id=>cases.cases.some(x=>x.id===id)));
 const out={checked_at:new Date().toISOString(),version:'0.3.0',scope:'專案資料及結構；不代表LLM或成圖通過',passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,skipped:results.filter(r=>r.status==='skipped').length,total:results.length,results,source_hashes:Object.fromEntries(names.map(n=>[n,sha(texts[n])])),project_sha256:sha(JSON.stringify(texts)),project_with_preferences_sha256:sha(JSON.stringify({...texts,'preferences.json':read('preferences.json')})),model_execution_status:modelLog.runs.length?'SEE_MODEL_LOG':'NOT_RUN'};
-fs.writeFileSync(path.join(root,'驗收',platform+'_靜態檢查結果.json'),JSON.stringify(out,null,2)+'\n','utf8');
+if(!checkOnly)fs.writeFileSync(path.join(root,'驗收',platform+'_靜態檢查結果.json'),JSON.stringify(out,null,2)+'\n','utf8');
 console.log(JSON.stringify({platform,passed:out.passed,failed:out.failed,skipped:out.skipped,total:out.total,model_execution_status:out.model_execution_status}));
 if(out.failed)process.exitCode=1;
