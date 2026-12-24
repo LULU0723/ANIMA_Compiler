@@ -550,3 +550,52 @@ masterpiece, best quality, score_7, safe, 1girl, the herta \(honkai: star rail\)
 - 只測長褲一種單品，兩題的場景、姿勢與其他服裝也不同，不能把差異只歸因於角色。
 
 決策：有衝突的題目只有一個，未達採用門檻，不修改 directing.md。單次使用時，可先嘗試寫清楚版型；日後遇到另一個有衝突的角色，再以相同單一變動補測。
+
+## DUO-REF-20261224｜雙人圖的稱呼：名字或髮色
+
+問題：使用者在 2026-12-21 的海瑟音＋刻律德菈圖中，觀察到分述兩人衣服與動作時，用髮色稱呼比用名字準。該組種子全不同，且同時改了髮色資訊、站位與動作描述，只作為假設來源。封存 2-7 只比較資訊量，沒有比較稱呼方式。
+
+條件：模型、LoRA、工作流、參數、負向與 OUTFIT-20261224 相同，種子 1–4。兩輪共 24 張，內嵌執行圖在排除提示詞與種子後完全一致。圖片：使用者本機 E:\output\2026-12-24-220721 至 222429。助手逐張目視；東西出現在兩人身上時不給分。
+
+### 第一輪｜卡芙卡＋星，每張 4 項
+
+N 正向：
+
+```text
+masterpiece, best quality, score_7, safe, 2girls, kafka \(honkai: star rail\), stelle \(honkai: star rail\), honkai: star rail, high contrast, Kafka is wearing a yellow cardigan and holding a white coffee cup, Stelle is wearing a green hoodie and raising one hand to wave, park, green trees in the background, soft daylight, standing side by side, cowboy shot
+```
+
+| 組 | 稱呼 | 全對 | 總分 |
+|---|---|---|---|
+| N | Kafka／Stelle | 3/4 | 13/16 |
+| H | the purple-haired woman／the grey-haired woman | 4/4 | 16/16 |
+| M | purple-haired Kafka／grey-haired Stelle | 4/4 | 16/16 |
+
+N 種子 1 兩人衣服對調。依事前判準，三組都有 3 張以上全對，屬題目太簡單，無法判斷。
+
+### 第二輪｜海瑟音＋刻律德菈，每張 6 項
+
+N2 正向：
+
+```text
+masterpiece, best quality, score_7, safe, 2girls, cerydra \(honkai: star rail\), hysilens \(honkai: star rail\), honkai: star rail, high contrast, Hysilens is wearing a beige trench coat and a blue beret, Cerydra is wearing a red raincoat and a yellow scarf, rainy city street, wet pavement, soft overcast light, Hysilens is holding a transparent umbrella over Cerydra, Cerydra is hugging a brown paper bag, cowboy shot
+```
+
+K2 在 `high contrast, ` 後插入 `Cerydra has white and light blue hair, Hysilens has long black hair with red streaks,`，後面仍用名字。H2 與 K2 相同，但後面的名字改為 the white-haired girl／the black-haired girl。
+
+| 組 | 寫法 | s1／s2／s3／s4 | 全對 | 總分 |
+|---|---|---|---|---|
+| N2 | 只用名字 | 6／6／5／5 | 2/4 | 22/24 |
+| K2 | 介紹髮色，後面用名字 | 4／0／5／3 | 0/4 | 12/24 |
+| H2 | 介紹髮色，後面用髮色稱呼 | 6／6／5／4 | 2/4 | 21/24 |
+
+K2 種子 2 兩人的衣服與動作完全對調。種子 3、4 的貝雷帽在三組都戴到刻律德菈頭上，與稱呼無關。
+
+### 判讀邊界
+
+- 可支持（單一題目）：已先介紹髮色時，後面用髮色稱呼比用名字準（H2 對 K2，資訊相同）。
+- 不能支持：用髮色稱呼比單純用名字準（H2 與 N2 相同）；補上髮色資訊必定有幫助（K2 比 N2 差）。
+- M 把髮色直接寫在名字前，K2 用另一句介紹，兩者不能互相取代。
+- 兩輪都是並肩或撐傘的站姿，肢體緊貼、交疊的構圖未測，也就是假設來源那類畫面沒有得到驗證。
+
+決策：不修改 D02。單次使用時，避免先介紹髮色、後面又改回名字。
