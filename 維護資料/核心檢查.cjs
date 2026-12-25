@@ -36,7 +36,6 @@ check('正規化後無跨身份碰撞',collisions.length===0,collisions.join(','
 check('全形巡獵名稱可命中',normalized.get(normalize('三月七（巡獵）'))===variant.identity_id);
 check('大黑塔與黑天鵝未合併',c.character_name_zh_to_tag['大黑塔'].identity_id!==c.character_name_zh_to_tag['黑天鵝'].identity_id);
 check('watch 四項均不捏造原因',entries.filter(e=>e.watch).length===4&&entries.filter(e=>e.watch).every(e=>e.watch.cause==='unknown'));
-const oldp=json('維護資料/原版封存/pipeline.json');
 const pc=p.prompt_contract;
 check('prefix 符合 v0.2.1 核准值',pc.positive_prefix==='masterpiece, best quality, score_7, {rating},');
 check('prefix 不含官方體系外品質詞',!/very aesthetic|ultra detailed|high contrast/.test(pc.positive_prefix));
@@ -48,15 +47,6 @@ check('序列化規則含括號跳脫與權重政策',!!pc.serialization?.litera
 check('prefix 有且只有一個 rating 槽',(p.prompt_contract.positive_prefix.match(/\{rating\}/g)||[]).length===1);
 check('rating 模式資料完整',Object.values(p.prompt_contract.rating_by_mode).every(m=>p.prompt_contract.rating_slot.allowed.includes(m.rating)&&Array.isArray(m.required_tags)));
 check('非成人模式不常駐 adult',p.prompt_contract.rating_by_mode.safe.required_tags.length===0&&p.prompt_contract.rating_by_mode.sensitive.required_tags.length===0&&p.prompt_contract.rating_by_mode.adult.required_tags.includes('adult'));
-const snap=w.snapshot,links=snap.links,linked=(a,b)=>links.some(l=>l[1]===a&&l[3]===b);
-check('UNET／CLIP→LoRA→NegPip→正負編碼→取樣鏈有快照支持',[[22,26],[40,26],[26,84],[84,79],[84,83],[79,27],[83,27]].every(([a,b])=>linked(a,b)));
-check('括號跳脫節點位於正向編碼前',[[82,495],[495,496],[496,79]].every(([a,b])=>linked(a,b))&&!linked(82,79));
-check('快照主模型為 MiaoMiao Harem 1.4 且 LoRA 有記錄',snap.models.unet.name==='miaomiaoHarem_anima14.safetensors'&&snap.loras.entries.length>0&&snap.loras.entries.every(e=>e.name&&typeof e.active==='boolean'));
-check('取樣參數與原版封存一致',['steps','cfg','sampler_name','scheduler','denoise'].every(k=>snap.sampler[k]===oldp.sampler[k]));
-check('快照尺寸記錄實際生效來源',Number.isInteger(snap.latent.width)&&Number.isInteger(snap.latent.height)&&!!snap.latent.size_source);
-const tok=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
-check('快照負向依詞序與契約相符',snap.prompts.negative_tokens_match_target===true&&JSON.stringify(tok(snap.prompts.negative))===JSON.stringify(tok(p.prompt_contract.negative.target)));
-check('修飾器預設狀態一致',snap.detailers.active===Object.values(snap.detailers.nodes).some(m=>m===0));
 check('已結案待驗證項皆附結論',w.pending_verification.filter(x=>/^(RESOLVED|CLOSED)/.test(x.status)).every(x=>!!x.resolution));
 check('D01–D08 各有唯一主章節',Array.from({length:8},(_,i)=>'D0'+(i+1)).every(id=>(texts['directing.md'].match(new RegExp('^## '+id+'｜','gm'))||[]).length===1));
 const cases=json('驗收/模型測試案例.json');

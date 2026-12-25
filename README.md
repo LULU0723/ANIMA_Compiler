@@ -13,7 +13,7 @@
 | 編譯行為規則 D01–D08 | `directing.md` |
 | 角色映射、身份限制、年齡線索 | `characters.json` |
 | prefix / rating / 固定負向契約 | `pipeline.json` |
-| 工作流快照與待驗證項（不部署；快照仍是 V10 舊紀錄） | `維護資料/workflow_snapshot.json` |
+| 待驗證項（V- 編號，不部署） | `維護資料/workflow_snapshot.json` |
 | 實測證據與各條的適用邊界 | `observations.md` |
 | 102 個案例與冒煙順序 | `驗收/模型測試案例.json` |
 

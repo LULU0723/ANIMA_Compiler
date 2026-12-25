@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-25T04:47:09.654Z",
+  "checked_at": "2026-12-25T04:56:19.358Z",
   "version": "0.3.1",
   "scope": "專案資料及結構；不代表LLM或成圖通過",
-  "passed": 43,
+  "passed": 36,
   "failed": 0,
   "skipped": 0,
-  "total": 43,
+  "total": 36,
   "results": [
     {
       "name": "pipeline.json 只含契約",
@@ -119,41 +119,6 @@
     },
     {
       "name": "非成人模式不常駐 adult",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "UNET／CLIP→LoRA→NegPip→正負編碼→取樣鏈有快照支持",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "括號跳脫節點位於正向編碼前",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "快照主模型為 MiaoMiao Harem 1.4 且 LoRA 有記錄",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "取樣參數與原版封存一致",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "快照尺寸記錄實際生效來源",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "快照負向依詞序與契約相符",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "修飾器預設狀態一致",
       "status": "passed",
       "detail": ""
     },

@@ -15,7 +15,7 @@
     },
     {
       "name": "維護資料/workflow_snapshot.json",
-      "sha256": "96f5d29bdfd290cb40dd070e18cf0c6400381895ea926dee96103747244fc9cb"
+      "sha256": "19710a2c1cb790a38feda7d233d6116c9e949b6b07e7ce0e72a3f970ee9d1d94"
     },
     {
       "name": "observations.md",
@@ -23,11 +23,11 @@
     },
     {
       "name": "使用說明.md",
-      "sha256": "1b58e9e1f8fedfe973820813796dafc3c8f3edfba2d0971b5f7f0f0cfb112477"
+      "sha256": "39c098430112039ec3f6bcfbc8554e6be9725bba5be2017160c7f86796373c9d"
     },
     {
       "name": "本次修訂說明.md",
-      "sha256": "2b1627d24270ef921f42d5f1e85b64b6b37ebf69b25da4c900855174d647757f"
+      "sha256": "a0889030b94f58e9b531d7fa449a0816f8e100a77c9acdc32dd2679a851619e8"
     },
     {
       "name": "維護資料/入口共用規則.md",
@@ -47,7 +47,7 @@
     },
     {
       "name": "維護資料/核心檢查.cjs",
-      "sha256": "106b7567c1e7a4a9bdab8accf4272b3c491f34ef1e5a4e38bfa5b1d09bdac4ce"
+      "sha256": "0b44841aadfa25a65235452141d530fb6f66238258cc6a938b81c014b0473574"
     },
     {
       "name": "驗收/模型測試案例.json",
@@ -63,7 +63,7 @@
     },
     {
       "name": "README.md",
-      "sha256": "7a94d159a97676d9a00ce2b81bb3374d8bb4f1926ed2f37d04e18ff1dab8b3d4"
+      "sha256": "1d8ca5d9f9609979606eebb4246e271b45e304488cb27ecb0dfdab6e01432214"
     },
     {
       "name": "preferences.json",
