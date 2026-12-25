@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-24T13:24:37.182Z",
-  "version": "0.3.0",
+  "checked_at": "2026-12-25T04:47:09.654Z",
+  "version": "0.3.1",
   "scope": "專案資料及結構；不代表LLM或成圖通過",
-  "passed": 44,
+  "passed": 43,
   "failed": 0,
   "skipped": 0,
-  "total": 44,
+  "total": 43,
   "results": [
     {
-      "name": "角色與管線版本符合本次修改範圍",
+      "name": "pipeline.json 只含契約",
       "status": "passed",
       "detail": ""
     },
@@ -178,7 +178,7 @@
       "detail": ""
     },
     {
-      "name": "偏好版本與 directing.md 標題一致",
+      "name": "偏好格式版本與 directing.md 規則一致",
       "status": "passed",
       "detail": ""
     },
@@ -194,11 +194,6 @@
     },
     {
       "name": "純描述也走文字邊界",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "驗收版本同步",
       "status": "passed",
       "detail": ""
     },
@@ -229,12 +224,12 @@
     }
   ],
   "source_hashes": {
-    "00_GPT_系統提示.md": "3abe3b0f2eba1b95848a0b43756700dd5830bade355bdb2341ecbdb301ec4849",
-    "directing.md": "de1b8b432437cb4a540ec5d84297810ac0b4392854b45349c3b127575d554972",
-    "characters.json": "d691b1cfdcb6ca426311fb30808cb5f576808041211a8d8f1222b13cf7f81c93",
-    "pipeline.json": "bb72a0448321f7b52bc86214c5c12ebacffe7d834b038d26ca4374aa33f99954"
+    "00_GPT_系統提示.md": "609137fbbdaf759bf8a7a17aaae10c394e009da50559e11a2c92929fcf574844",
+    "directing.md": "995a2b1aa5e6183ec3263da839b2f883df2b113ffd11525fca2712d2f4f7d937",
+    "characters.json": "d82736b9336b66f1d2194177a1ee51fae288a4138d2176eb68e0b635470dc48c",
+    "pipeline.json": "64b369fae607bb5ebb64eea4d726223796ef9efdf5f3a1fff1b0141202cb05f6"
   },
-  "project_sha256": "ca4d65a27a2fb37d087f9bf03dbca309a31e228289a6d2e339bf50764077f1ef",
-  "project_with_preferences_sha256": "e4c6e81f8bab195a1f0b83a7075cc07cffeebff28faccbeb12b59bb1a825639b",
+  "project_sha256": "bf2c17d6013e7821c71a4556e1f1f1334e9bcba41dd5248c13d6bc21fac65e50",
+  "project_with_preferences_sha256": "027357127fb1724480c05d308aff02beb1bfffbedb15ad4fd0bb5e47695ace3d",
   "model_execution_status": "NOT_RUN"
 }

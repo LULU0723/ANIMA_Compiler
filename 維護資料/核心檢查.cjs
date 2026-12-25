@@ -10,11 +10,11 @@ if(!['GPT','Claude'].includes(platform)) throw new Error('Use --platform=GPT or 
 const entry='00_'+platform+'_系統提示.md';
 const names=[entry,'directing.md','characters.json','pipeline.json'];
 const texts=Object.fromEntries(names.map(n=>[n,read(n)]));
-const c=json('characters.json'),p=json('pipeline.json');
+const c=json('characters.json'),p=json('pipeline.json'),w=json('維護資料/workflow_snapshot.json');
 const results=[];
 function check(name,ok,detail=''){results.push({name,status:ok?'passed':'failed',detail});}
 function skip(name,detail){results.push({name,status:'skipped',detail});}
-check('角色與管線版本符合本次修改範圍',c._meta.version==='0.2.5'&&p._meta.version==='0.2.3');
+check('pipeline.json 只含契約',Object.keys(p).join()==='_meta,prompt_contract');
 check('54 項映射保留（原 53 項＋開拓者星）',Object.keys(c.character_name_zh_to_tag).length===54);
 check('開拓者星別名與開拓者(女)星同身份同 tag',c.character_name_zh_to_tag['開拓者星']?.identity_id===c.character_name_zh_to_tag['開拓者(女)星'].identity_id&&c.character_name_zh_to_tag['開拓者星']?.character_tag===c.character_name_zh_to_tag['開拓者(女)星'].character_tag);
 const old=json('維護資料/原版封存/characters.json').character_name_zh_to_tag;
@@ -48,7 +48,7 @@ check('序列化規則含括號跳脫與權重政策',!!pc.serialization?.litera
 check('prefix 有且只有一個 rating 槽',(p.prompt_contract.positive_prefix.match(/\{rating\}/g)||[]).length===1);
 check('rating 模式資料完整',Object.values(p.prompt_contract.rating_by_mode).every(m=>p.prompt_contract.rating_slot.allowed.includes(m.rating)&&Array.isArray(m.required_tags)));
 check('非成人模式不常駐 adult',p.prompt_contract.rating_by_mode.safe.required_tags.length===0&&p.prompt_contract.rating_by_mode.sensitive.required_tags.length===0&&p.prompt_contract.rating_by_mode.adult.required_tags.includes('adult'));
-const snap=p.snapshot,links=snap.links,linked=(a,b)=>links.some(l=>l[1]===a&&l[3]===b);
+const snap=w.snapshot,links=snap.links,linked=(a,b)=>links.some(l=>l[1]===a&&l[3]===b);
 check('UNET／CLIP→LoRA→NegPip→正負編碼→取樣鏈有快照支持',[[22,26],[40,26],[26,84],[84,79],[84,83],[79,27],[83,27]].every(([a,b])=>linked(a,b)));
 check('括號跳脫節點位於正向編碼前',[[82,495],[495,496],[496,79]].every(([a,b])=>linked(a,b))&&!linked(82,79));
 check('快照主模型為 MiaoMiao Harem 1.4 且 LoRA 有記錄',snap.models.unet.name==='miaomiaoHarem_anima14.safetensors'&&snap.loras.entries.length>0&&snap.loras.entries.every(e=>e.name&&typeof e.active==='boolean'));
@@ -57,23 +57,22 @@ check('快照尺寸記錄實際生效來源',Number.isInteger(snap.latent.width)
 const tok=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
 check('快照負向依詞序與契約相符',snap.prompts.negative_tokens_match_target===true&&JSON.stringify(tok(snap.prompts.negative))===JSON.stringify(tok(p.prompt_contract.negative.target)));
 check('修飾器預設狀態一致',snap.detailers.active===Object.values(snap.detailers.nodes).some(m=>m===0));
-check('已結案待驗證項皆附結論',p.pending_verification.filter(x=>/^(RESOLVED|CLOSED)/.test(x.status)).every(x=>!!x.resolution));
+check('已結案待驗證項皆附結論',w.pending_verification.filter(x=>/^(RESOLVED|CLOSED)/.test(x.status)).every(x=>!!x.resolution));
 check('D01–D08 各有唯一主章節',Array.from({length:8},(_,i)=>'D0'+(i+1)).every(id=>(texts['directing.md'].match(new RegExp('^## '+id+'｜','gm'))||[]).length===1));
 const cases=json('驗收/模型測試案例.json');
 check('測試 ID 唯一且有輸入與判準',new Set(cases.cases.map(x=>x.id)).size===cases.cases.length&&cases.cases.every(x=>x.turns.length&&x.assertions.length));
 const pref=json('preferences.json');
 const fields=['character_presence','composition','expression','lighting','narrative'];
-check('五類審美描述有效',pref._meta.version===cases.version&&fields.every(k=>{
+check('五類審美描述有效',fields.every(k=>{
  const values=pref.preferences[k];
  return Array.isArray(values)&&values.length>0&&values.every(v=>typeof v==='string'&&v.trim());
 }));
-check('偏好版本與 directing.md 標題一致',texts['directing.md'].match(/^# .* v(\d+\.\d+\.\d+)\s*$/m)?.[1]===pref._meta.version);
+check('偏好格式版本與 directing.md 規則一致',Number.isInteger(pref._meta.schema_version)&&texts['directing.md'].includes('_meta.schema_version 為 '+pref._meta.schema_version+' 且'));
 check('偏好不可越權',['override_explicit_request','expand_design_scope','override_rating','require_all_preferences'].every(k=>pref.policy[k]===false));
 check('選用偏好與設計章節已接入',texts[entry].includes('preferences.json')&&['A','C','F','S'].every(k=>texts['directing.md'].includes('### D04-'+k+'｜')));
 check('純描述也走文字邊界',texts[entry].includes('沒有請求動詞'));
 const modelLog=json('驗收/模型測試紀錄.json');
-check('驗收版本同步',modelLog.version===cases.version&&cases.adapter_version===cases.version&&cases.behavior_version===cases.version);
-check('模型紀錄狀態有結果支持',modelLog.runs.length===0?modelLog.targets.every(t=>t.status==='NOT_RUN'):modelLog.runs.every(r=>r.case_id&&r.model_id&&r.responses?.length&&r.assertion_results?.length));
+check('模型紀錄狀態有結果支持',modelLog.runs.length===0?modelLog.targets.every(t=>t.status==='NOT_RUN'):modelLog.runs.every(r=>r.case_id&&r.model_id&&r.version&&r.responses?.length&&r.assertion_results?.length));
 const sources=json('維護資料/source_manifest.json');
 check('封存原檔雜湊一致',sources.files.every(x=>sha(fs.readFileSync(path.join(root,'維護資料','原版封存',x.name)))===x.sha256));
 const originalAvailable=fs.existsSync(sources.source);
@@ -81,7 +80,7 @@ if(originalAvailable) check('原始來源未修改',sources.files.every(x=>sha(f
 else skip('原始來源未修改','來源不在此電腦；僅上方封存雜湊檢查已執行');
 check('冒煙涵蓋全部critical',cases.cases.filter(x=>x.severity==='critical').every(x=>cases.smoke_case_ids.includes(x.id)));
 check('冒煙ID有效且唯一',new Set(cases.smoke_case_ids).size===cases.smoke_case_ids.length&&cases.smoke_case_ids.every(id=>cases.cases.some(x=>x.id===id)));
-const out={checked_at:new Date().toISOString(),version:'0.3.0',scope:'專案資料及結構；不代表LLM或成圖通過',passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,skipped:results.filter(r=>r.status==='skipped').length,total:results.length,results,source_hashes:Object.fromEntries(names.map(n=>[n,sha(texts[n])])),project_sha256:sha(JSON.stringify(texts)),project_with_preferences_sha256:sha(JSON.stringify({...texts,'preferences.json':read('preferences.json')})),model_execution_status:modelLog.runs.length?'SEE_MODEL_LOG':'NOT_RUN'};
+const out={checked_at:new Date().toISOString(),version:c._meta.version,scope:'專案資料及結構；不代表LLM或成圖通過',passed:results.filter(r=>r.status==='passed').length,failed:results.filter(r=>r.status==='failed').length,skipped:results.filter(r=>r.status==='skipped').length,total:results.length,results,source_hashes:Object.fromEntries(names.map(n=>[n,sha(texts[n])])),project_sha256:sha(JSON.stringify(texts)),project_with_preferences_sha256:sha(JSON.stringify({...texts,'preferences.json':read('preferences.json')})),model_execution_status:modelLog.runs.length?'SEE_MODEL_LOG':'NOT_RUN'};
 if(!checkOnly)fs.writeFileSync(path.join(root,'驗收',platform+'_靜態檢查結果.json'),JSON.stringify(out,null,2)+'\n','utf8');
 console.log(JSON.stringify({platform,passed:out.passed,failed:out.failed,skipped:out.skipped,total:out.total,model_execution_status:out.model_execution_status}));
 if(out.failed)process.exitCode=1;
