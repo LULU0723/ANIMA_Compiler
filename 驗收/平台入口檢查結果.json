@@ -1,11 +1,21 @@
 {
-  "checked_at": "2026-12-24T13:24:37.280Z",
-  "version": "0.3.0",
-  "passed": 10,
+  "checked_at": "2026-12-25T04:47:09.753Z",
+  "version": "0.3.1",
+  "passed": 12,
   "failed": 0,
-  "skipped": 1,
-  "total": 11,
+  "skipped": 2,
+  "total": 14,
   "results": [
+    {
+      "name": "部署檔版本號一致",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "修訂說明第一行為目前版本",
+      "status": "passed",
+      "detail": ""
+    },
     {
       "name": "GPT 入口與來源一致",
       "status": "passed",
@@ -42,7 +52,7 @@
       "detail": ""
     },
     {
-      "name": "正式來源與v0.3.0清單一致",
+      "name": "正式來源與清單一致",
       "status": "passed",
       "detail": ""
     },
@@ -55,6 +65,11 @@
       "name": "證據檔納入清單",
       "status": "passed",
       "detail": ""
+    },
+    {
+      "name": "部署檔有改就升版",
+      "status": "skipped",
+      "detail": "未指定 --base；未執行，不計為通過"
     },
     {
       "name": "外部來源包核對",

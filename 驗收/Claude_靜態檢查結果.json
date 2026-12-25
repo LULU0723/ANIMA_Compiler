@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-24T13:24:37.254Z",
-  "version": "0.3.0",
+  "checked_at": "2026-12-25T04:47:09.727Z",
+  "version": "0.3.1",
   "scope": "專案資料及結構；不代表LLM或成圖通過",
-  "passed": 44,
+  "passed": 43,
   "failed": 0,
   "skipped": 0,
-  "total": 44,
+  "total": 43,
   "results": [
     {
-      "name": "角色與管線版本符合本次修改範圍",
+      "name": "pipeline.json 只含契約",
       "status": "passed",
       "detail": ""
     },
@@ -178,7 +178,7 @@
       "detail": ""
     },
     {
-      "name": "偏好版本與 directing.md 標題一致",
+      "name": "偏好格式版本與 directing.md 規則一致",
       "status": "passed",
       "detail": ""
     },
@@ -194,11 +194,6 @@
     },
     {
       "name": "純描述也走文字邊界",
-      "status": "passed",
-      "detail": ""
-    },
-    {
-      "name": "驗收版本同步",
       "status": "passed",
       "detail": ""
     },
@@ -229,12 +224,12 @@
     }
   ],
   "source_hashes": {
-    "00_Claude_系統提示.md": "be0641a5fb06a5b1202a991a4f703649fa2abc27150e67a0dad8babe130d6666",
-    "directing.md": "de1b8b432437cb4a540ec5d84297810ac0b4392854b45349c3b127575d554972",
-    "characters.json": "d691b1cfdcb6ca426311fb30808cb5f576808041211a8d8f1222b13cf7f81c93",
-    "pipeline.json": "bb72a0448321f7b52bc86214c5c12ebacffe7d834b038d26ca4374aa33f99954"
+    "00_Claude_系統提示.md": "b1dcaae557080cd2c02ba1cc6614b6181d767480b277cbda60f5eb49e0b60093",
+    "directing.md": "995a2b1aa5e6183ec3263da839b2f883df2b113ffd11525fca2712d2f4f7d937",
+    "characters.json": "d82736b9336b66f1d2194177a1ee51fae288a4138d2176eb68e0b635470dc48c",
+    "pipeline.json": "64b369fae607bb5ebb64eea4d726223796ef9efdf5f3a1fff1b0141202cb05f6"
   },
-  "project_sha256": "c5658bb7ccab527ad7999bec4e70ea49423808b77e0fc4d63e3617486e65cf10",
-  "project_with_preferences_sha256": "da80aa10eb143eaba2ba9e11735bde195b242ac36e14a7f8e3536b60979c68e0",
+  "project_sha256": "973c29c9863c677efc6255c9d4373d35b91d206d6be150998524ef6e4b967c8f",
+  "project_with_preferences_sha256": "823c165dd5e742a7b8ffdd02a78678b8e49b61c729aff2e1bbd3c5cda1e81afd",
   "model_execution_status": "NOT_RUN"
 }

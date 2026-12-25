@@ -1,6 +1,7 @@
 {
   "_meta": {
-    "version": "0.3.0",
+    "version": "0.3.1",
+    "schema_version": 1,
     "status": "provisional",
     "sample_size": 9
   },

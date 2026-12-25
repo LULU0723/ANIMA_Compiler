@@ -1,30 +1,33 @@
 {
-  "version": "0.3.0",
-  "basis": "美術設計試用版，基準 29b759c。沿用角色、工作流及平台適配。",
+  "basis": "目前正式來源的雜湊，人工審核後更新。v0.2.10 以前各版清單保留在同資料夾，v0.3.0 起看 git 歷史。",
   "files": [
     {
       "name": "directing.md",
-      "sha256": "de1b8b432437cb4a540ec5d84297810ac0b4392854b45349c3b127575d554972"
+      "sha256": "995a2b1aa5e6183ec3263da839b2f883df2b113ffd11525fca2712d2f4f7d937"
     },
     {
       "name": "characters.json",
-      "sha256": "d691b1cfdcb6ca426311fb30808cb5f576808041211a8d8f1222b13cf7f81c93"
+      "sha256": "d82736b9336b66f1d2194177a1ee51fae288a4138d2176eb68e0b635470dc48c"
     },
     {
       "name": "pipeline.json",
-      "sha256": "bb72a0448321f7b52bc86214c5c12ebacffe7d834b038d26ca4374aa33f99954"
+      "sha256": "64b369fae607bb5ebb64eea4d726223796ef9efdf5f3a1fff1b0141202cb05f6"
+    },
+    {
+      "name": "維護資料/workflow_snapshot.json",
+      "sha256": "96f5d29bdfd290cb40dd070e18cf0c6400381895ea926dee96103747244fc9cb"
     },
     {
       "name": "observations.md",
-      "sha256": "71dbdb2b052a85cfaaf139af0133b4ba848087cc6aa689da1f7ffc5f550283cb"
+      "sha256": "a7c836930aa6563aa54346042247d009582600c8dcf47c9907c42fe7742002b7"
     },
     {
       "name": "使用說明.md",
-      "sha256": "76d4481d1ec0900dff585ed239a430950a1fed210425373a947619f05d84304a"
+      "sha256": "1b58e9e1f8fedfe973820813796dafc3c8f3edfba2d0971b5f7f0f0cfb112477"
     },
     {
       "name": "本次修訂說明.md",
-      "sha256": "f862d5367b39cd0b685babf9ab712a9200ab4f5a951d6a9ddca3adb4fe6c4c1d"
+      "sha256": "2b1627d24270ef921f42d5f1e85b64b6b37ebf69b25da4c900855174d647757f"
     },
     {
       "name": "維護資料/入口共用規則.md",
@@ -32,39 +35,39 @@
     },
     {
       "name": "維護資料/GPT適配.md",
-      "sha256": "144c642034d3dd624b8156c53a4a598c488321bb98d239296d93e52a183d681f"
+      "sha256": "361b764e712c490b5f754c360cac19a5476f7600ff05f0892ebe3693b6064f10"
     },
     {
       "name": "維護資料/Claude適配.md",
-      "sha256": "73818c2bbe52dd659e15107d69910e2f35dc9ef057ad999a2a921040bc15f19f"
+      "sha256": "11a9e12398070fd3000d086535711822cc12905cd23e5f1ad6b060830b99f593"
     },
     {
       "name": "維護資料/重建與檢查.cjs",
-      "sha256": "fd1025e56b0c762ea8efe9af25441a5662d91c8076f2b9bdb5d905cb032bb9f3"
+      "sha256": "556db390fbf5fbcab7cc3a6bd46fc4b3f5f6627c2acb43f01bbdadd8e20dfee2"
     },
     {
       "name": "維護資料/核心檢查.cjs",
-      "sha256": "93ffbb86e92d02f0c3977e8f102c3a7d58c7dd890292c2b40ee10f93e873572b"
+      "sha256": "106b7567c1e7a4a9bdab8accf4272b3c491f34ef1e5a4e38bfa5b1d09bdac4ce"
     },
     {
       "name": "驗收/模型測試案例.json",
-      "sha256": "9ce7b8195ae69f5dd0f4ef74f341f695819d63a2cf7c7398f1d61f78569f7566"
+      "sha256": "59fc5e224798a9bded9879b56b556dd62b7bf0fcfd5b792d6788f0d2a009c5bc"
     },
     {
       "name": "驗收/模型測試紀錄.json",
-      "sha256": "183647414e50577431a9814df094e7f92e51f9189a1862487be0834dee85428f"
+      "sha256": "d2a4de277d7282cf69298b7bde82a3b16c0f984f4a1f52a2dedaeeb7d089aa0f"
     },
     {
       "name": "驗收/平台新增驗收.md",
-      "sha256": "945d88c31e157b7f8f7584456d062b3f9dc13c31c3ebf6535ab6df6d27952c29"
+      "sha256": "57adbc34c68330abdd3fc1628a2461219379e952d37361b8dd065a0912e95a27"
     },
     {
       "name": "README.md",
-      "sha256": "6e57577ec038bd6faecb3f7e2e105da99e6315d53f4e1abdad8c6d1448938959"
+      "sha256": "7a94d159a97676d9a00ce2b81bb3374d8bb4f1926ed2f37d04e18ff1dab8b3d4"
     },
     {
       "name": "preferences.json",
-      "sha256": "0e8406db453b6387d248bce39b40632fc283c00f3b2472efdb8438e4a5b56b20"
+      "sha256": "3e76ad5c11a406bd797dcfa1769ee315856cc42f11d67bdc554c3be9b3f571e0"
     },
     {
       "name": "驗收/v0210_模型測試紀錄.json",
